@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Tool</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 400px; }
+        input, select, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box; }
+        button { background: #4a90e2; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .section { border-top: 2px solid #eee; margin-top: 20px; padding-top: 10px; }
+        .res { background: #e7f3ff; padding: 10px; border-radius: 5px; margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    {% if step == 'register' %}
+        <h2>Registrieren</h2>
+        <form method="POST"><input name="anrede" placeholder="Anrede"><input name="name" placeholder="Nachname"><input type="number" name="alter" placeholder="Alter"><input type="email" name="email" placeholder="E-Mail"><input type="password" name="pw" placeholder="Passwort"><button>Erstellen</button></form>
+    {% elif step == 'login' %}
+        <h2>Login</h2>
+        <form action="/login" method="POST"><input type="email" name="email" placeholder="E-Mail"><input type="password" name="pw" placeholder="Passwort"><button>Login</button></form>
+    {% elif step == 'menu' %}
+        <h2>Willkommen, {{ session.anrede }} {{ session.name }}</h2>
+        <p>Profil: {{ session.email }}, {{ session.alter }} Jahre</p>
+        
+        <div class="section">
+            <h3>Profit / Loss</h3>
+            <form action="/profit" method="POST">
+                <input type="number" name="s" placeholder="Sales" step="any">
+                <input type="number" name="e" placeholder="Expenses" step="any">
+                <input type="number" name="c" placeholder="Unit Cost" step="any">
+                <input type="number" name="p" placeholder="Price" step="any">
+                <button>Berechnen</button>
+            </form>
+            {% if profit_res %}<div class="res">{{ profit_res }}</div>{% endif %}
+        </div>
+
+        <div class="section">
+            <h3>Converter</h3>
+            <form action="/convert" method="POST">
+                <input type="number" name="val" placeholder="Wert" step="any">
+                <select name="type">
+                    <option value="0">Miles to KM</option>
+                    <option value="1">KM to Miles</option>
+                    <option value="2">F to C</option>
+                    <option value="3">C to F</option>
+                </select>
+                <button>Umrechnen</button>
+            </form>
+            {% if conv_res %}<div class="res">{{ conv_res }}</div>{% endif %}
+        </div>
+        <br><a href="/logout">Ausloggen</a>
+    {% endif %}
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+</div>
+</body>
+</html>
